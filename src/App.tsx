@@ -13,7 +13,6 @@ import {
   FolderOpen,
   Copy,
   ChevronRight,
-  Monitor,
   Keyboard,
   Save,
   Check,
