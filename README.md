@@ -11,7 +11,7 @@
 
 ## Установка
 
-Сейчас опубликованы исходники. Готовую сборку Windows можно будет скачать из раздела [Releases](https://github.com/anarbot66/niyin-shots/releases).
+Скачай Windows-установщик из раздела [Releases](https://github.com/anarbot66/niyin-shots/releases/latest).
 
 ## Разработка
 

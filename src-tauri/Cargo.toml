@@ -1,6 +1,6 @@
 [package]
 name = "snap"
-version = "0.1.0"
+version = "0.1.1"
 description = "A compact screenshot utility"
 authors = ["you"]
 edition = "2024"

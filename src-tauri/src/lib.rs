@@ -16,6 +16,7 @@ use screenshots::{
 };
 use serde::{Deserialize, Serialize};
 use tauri::{
+    image::Image,
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     AppHandle, Manager,
@@ -341,6 +342,14 @@ pub fn run() {
             delete_history_item
         ])
         .setup(|app| {
+            let decoded_icon = image::load_from_memory(include_bytes!("../icons/128x128.png"))?
+                .into_rgba8();
+            let (icon_width, icon_height) = decoded_icon.dimensions();
+            let app_icon = Image::new_owned(decoded_icon.into_raw(), icon_width, icon_height);
+            if let Some(window) = app.get_webview_window("main") {
+                window.set_icon(app_icon.clone())?;
+            }
+
             let show_item =
                 MenuItem::with_id(app, "show", "Открыть Niyin Shots", true, None::<&str>)?;
         
@@ -350,6 +359,7 @@ pub fn run() {
             let menu = Menu::with_items(app, &[&show_item, &quit_item])?;
         
             let mut tray = TrayIconBuilder::new()
+                .icon(app_icon)
                 .menu(&menu)
                 .tooltip("Niyin Shots")
                 .show_menu_on_left_click(false)
@@ -382,10 +392,6 @@ pub fn run() {
                         }
                     }
                 });
-        
-            if let Some(icon) = app.default_window_icon() {
-                tray = tray.icon(icon.clone());
-            }
         
             tray.build(app)?;
         

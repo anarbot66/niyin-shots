@@ -1076,20 +1076,6 @@ function App() {
           }}
         >
           <div data-tauri-drag-region style={{ display: "flex", alignItems: "center", gap: 9 }}>
-            <div
-              data-tauri-drag-region
-              style={{
-                width: 27,
-                height: 27,
-                borderRadius: 8,
-                display: "grid",
-                placeItems: "center",
-                color: "white",
-                background: "#8B7CFF",
-              }}
-            >
-              <Camera size={15} strokeWidth={2.2} />
-            </div>
             <span data-tauri-drag-region style={{ fontSize: 15, fontWeight: 750, letterSpacing: "-0.4px" }}>
               Niyin<span style={{ color: "#8B7CFF" }}> Shots</span>
             </span>
@@ -1174,9 +1160,6 @@ function App() {
     <div className="app-shell">
       <header className="app-header" data-tauri-drag-region>
         <div className="brand" data-tauri-drag-region>
-          <div className="brand-icon">
-            <Camera size={17} strokeWidth={2.2} />
-          </div>
 
           <span className="brand-name">
             Niyin<span> Shots</span>
@@ -1267,26 +1250,6 @@ function App() {
         <div key={page} className="page-transition">
         {page === "home" && (
           <>
-            <section className="shots-hero">
-              <div className="shots-hero-orb" />
-              <div className="shots-hero-topline">
-                <span className="shots-eyebrow"><span className="status-dot" /> SNAPSHOT STUDIO</span>
-                <span className="shots-platform"><Monitor size={12} /> WINDOWS</span>
-              </div>
-              <div className="shots-hero-content">
-                <div className="shots-hero-icon"><Camera size={24} strokeWidth={1.8} /></div>
-                <h1>Поймай нужный момент<span>.</span></h1>
-                <p>Сделай снимок экрана, отредактируй его и сохрани за пару секунд.</p>
-                <button className="capture-button shots-capture-button" disabled={isCapturing} onClick={() => void startCapture()} type="button">
-                  <Camera size={16} />
-                  {isCapturing ? "Создаю снимок…" : "Сделать скриншот"}
-                  <ChevronRight size={15} />
-                </button>
-                <div className="shots-shortcut"><span>Быстрый запуск</span><kbd>PrtSc</kbd><span>или</span><kbd>Ctrl</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>S</kbd></div>
-              </div>
-              <div className="shots-hero-corner shots-hero-corner-one" />
-              <div className="shots-hero-corner shots-hero-corner-two" />
-            </section>
             <section className="history-section">
               <div className="section-title">
                 <div className="section-title-left">
