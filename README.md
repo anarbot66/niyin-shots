@@ -12,12 +12,3 @@
 ## Установка
 
 Скачай Windows-установщик из раздела [Releases](https://github.com/anarbot66/niyin-shots/releases/latest).
-
-## Разработка
-
-Требуются Node.js, Rust и компоненты сборки Tauri для Windows.
-
-```bash
-npm install
-npm run tauri build
-```
